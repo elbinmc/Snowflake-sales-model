@@ -1,6 +1,6 @@
 # Snowflake Sales Data Model
 
-A portfolio project by Elbin Manoj — data engineer (2.5 years, SQL + Snowflake).
+A portfolio project by Elbin Manoj - data engineer (2.5 years, SQL + Snowflake).
 All data is synthetic and generated for this project. No employer or client data is used.
 
 ## Business problem
@@ -41,22 +41,22 @@ Design choices:
 
 ## How to run
 In a Snowflake worksheet (any trial/standard account), run in order:
-1. `sql/01_setup.sql` — database, schemas, warehouse
-2. `sql/02_raw_sample_data.sql` — synthetic raw tables (includes dirty rows on purpose)
-3. `sql/03_staging.sql` — cleaning and dedupe
-4. `sql/04_dimensions_fact.sql` — star schema
-5. `sql/05_data_quality_checks.sql` — validation queries (should return PASS)
-6. `sql/06_business_queries.sql` — revenue, top customers, repeat rate, AOV, cancellations
-7. `sql/07_optimisation_notes.sql` — clustering, pruning, warehouse sizing examples
+1. 01_setup.sql - database, schemas, warehouse
+2. 02_raw_sample_data.sql - synthetic raw tables (includes dirty rows on purpose)
+3. 03_staging.sql - cleaning and dedupe
+4. 04_dimensions_fact.sql - star schema
+5. 05_data_quality_checks.sql - validation queries (should return PASS)
+6. 06_business_queries.sql - revenue, top customers, repeat rate, AOV, cancellations
+7. 07_optimisation_notes.sql - clustering, pruning, warehouse sizing examples
 
-`data/sample_orders.csv` is a small extract of the raw orders for inspection / COPY INTO practice.
+sample_orders.csv is a small extract of the raw orders for inspection / COPY INTO practice.
 
 ## Results / insights (from the synthetic data)
 - Cleaning removes exact duplicate order lines and standardises statuses, so revenue
   is no longer double-counted.
 - Revenue by month and category, top 10 customers by lifetime spend, repeat-purchase
   rate, AOV and cancellation rate are each answered in one short query against
-  `fact_orders` — no repeated cleaning logic.
+  `fact_orders` - no repeated cleaning logic.
 - Data-quality checks catch duplicates, null keys, orphan foreign keys, negative
   amounts and stale data before dashboards consume them.
 
